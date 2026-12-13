@@ -42,6 +42,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: actions/configure-pages@v5
         id: pages
+      - run: node --test scripts/published-doc-versions.test.mjs
       - run: bash scripts/build-versioned-docs.sh
         env:
           DOCS_BASE: ${{ steps.pages.outputs.base_path }}/

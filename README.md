@@ -30,7 +30,7 @@
 npm install -D vite-plugin-routecraft@beta
 ```
 
-使用 pnpm、Yarn 或 Bun？到[快速开始 → 安装依赖](https://alon-wu.github.io/routecraft/guide/getting-started#_2-安装依赖)切换包管理器并复制完整命令。
+使用 pnpm、Yarn 或 Bun？到[开发预览 → 安装依赖](https://alon-wu.github.io/routecraft/main/guide/getting-started#_2-安装依赖)切换包管理器并复制完整命令。
 
 若要复现此版本，将 `@beta` 换成 `@0.1.0-beta.1`。本地未发布改动可用 `npm run test:consumer` 从实际压缩包验收。
 
@@ -133,7 +133,9 @@ npx skills add alon-wu/routecraft --skill routecraft
 
 指南使用 VitePress：在仓库根执行 `pnpm docs:dev` 启动开发站点，执行 `pnpm docs:build` 构建。站点默认 `base: '/'`，发布到子路径时通过 `DOCS_BASE` 设置；GitHub Pages 工作流会从部署配置读取该路径。
 
-在线文档地址为 <https://alon-wu.github.io/routecraft/>。首次发布需在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，并将仓库 **About → Website** 设置为该地址。推送 `main` 分支的文档、依赖或部署工作流变更后会自动部署，也可在 Actions 中手动运行 `Deploy documentation`；是否上线以部署成功及站点实际可访问为准。
+在线文档首页 <https://alon-wu.github.io/routecraft/> 默认展示已发布到 npm 且有对应 Git 标签的最新版本（按 npm 发布时间，包括明确标注的 beta）。`/v/<版本号>/` 是固定版本入口；[开发预览 (main)](https://alon-wu.github.io/routecraft/main/) 跟随 `main` 分支。首次发布前首页展示开发预览。
+
+首次部署需在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，并将仓库 **About → Website** 设置为文档首页。新版本在 npm 可查询后推送匹配的 `v<版本号>` 标签；若已先推送标签，待 npm 发布后手动运行 `Deploy documentation` 以刷新首页。更新文档入口不需要重新发布 npm 包。
 
 CI 会在推送、PR 或手动触发时，在 Linux、Windows、macOS 和 Node 22.22.0、24 的组合下运行 `npm run check`，覆盖类型检查、测试、包构建、消费方类型验证、文档构建及发布压缩包验收。
 

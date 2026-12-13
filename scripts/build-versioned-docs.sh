@@ -1,27 +1,44 @@
 #!/usr/bin/env bash
-# Assemble main and immutable tag sources in one Pages artifact (Linux / CI).
+# Assemble the latest published docs at /, tag snapshots at /v/<version>/ and main at /main/.
 set -euo pipefail
-export DOCS_ROOT="${DOCS_BASE:-/}"
-releases=()
-while read -r tag; do
-  if [[ $tag =~ ^v([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?)$ ]]; then
-    releases+=("${BASH_REMATCH[1]}")
-  fi
-done < <(git tag --sort=-version:refname --list 'v*')
-DOCS_VERSIONS=$(IFS=,; printf '%s' "${releases[*]}")
+base="${DOCS_BASE:-/}"
+export DOCS_ROOT="${base%/}/"
+DOCS_VERSIONS=$(node scripts/published-doc-versions.mjs)
 export DOCS_VERSIONS
-DOCS_VERSION=main DOCS_BASE="$DOCS_ROOT" npm run docs:build
-out="$PWD/docs/site/.vitepress/dist/v"
-mkdir -p "$out"
-for version in "${releases[@]}"; do
-  dir=$(mktemp -d)
-  git archive "v$version" | tar -x -C "$dir"
-  (
-    cd "$dir"
-    test "$(node -p "require('./package.json').version")" = "$version"
-    pnpm install --frozen-lockfile
-    DOCS_VERSION="$version" DOCS_BASE="${DOCS_ROOT}v/$version/" npm run docs:build
-  )
-  mv "$dir/docs/site/.vitepress/dist" "$out/$version"
-  rm -rf "$dir"
-done
+dist=docs/site/.vitepress/dist
+out="$PWD/$dist"
+picker="$PWD/docs/site/.vitepress/theme/VersionPicker.vue"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+mkdir "$tmp/v"
+
+DOCS_VERSION=main DOCS_BASE="${DOCS_ROOT}main/" npm run docs:build
+mv "$out" "$tmp/main"
+if [[ -z "$DOCS_VERSIONS" ]]; then
+  # Before the first release, serve the explicitly labelled preview at both entry points.
+  DOCS_VERSION=main DOCS_BASE="$DOCS_ROOT" pnpm exec vitepress build docs/site
+else
+  IFS=, read -ra releases <<< "$DOCS_VERSIONS"
+  for version in "${releases[@]}"; do
+    dir="$tmp/tag"
+    mkdir "$dir"
+    git archive "v$version" | tar -x -C "$dir"
+    (
+      cd "$dir"
+      test "$(node -p "require('./package.json').version")" = "$version"
+      # Navigation belongs to this deployment; keep the tagged guide, plugin and demo intact.
+      cp "$picker" docs/site/.vitepress/theme/VersionPicker.vue
+      pnpm install --frozen-lockfile
+      DOCS_VERSION="$version" DOCS_BASE="${DOCS_ROOT}v/$version/" npm run docs:build
+      mv "$dist" "$tmp/v/$version"
+      if [[ "$version" == "${releases[0]}" ]]; then
+        # Reuse this release's built demo; rebuild only VitePress for root-relative deep links.
+        DOCS_VERSION="$version" DOCS_BASE="$DOCS_ROOT" pnpm exec vitepress build docs/site
+        mv "$dist" "$out"
+      fi
+    )
+    rm -rf "$dir"
+  done
+fi
+mv "$tmp/main" "$out/main"
+mv "$tmp/v" "$out/v"
