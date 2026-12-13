@@ -30,7 +30,7 @@
 npm install -D vite-plugin-routecraft@beta
 ```
 
-使用 pnpm、Yarn 或 Bun？到[开发预览 → 安装依赖](https://alon-wu.github.io/routecraft/main/guide/getting-started#_2-安装依赖)切换包管理器并复制完整命令。
+使用 pnpm、Yarn 或 Bun？到[0.1.0-beta.1 安装指南](https://alon-wu.github.io/routecraft/v/0.1.0-beta.1/guide/getting-started#_2-安装依赖)切换包管理器并复制完整命令。
 
 若要复现此版本，将 `@beta` 换成 `@0.1.0-beta.1`。本地未发布改动可用 `npm run test:consumer` 从实际压缩包验收。
 
@@ -119,21 +119,21 @@ lazy loader/action 仅生成 `lazy.loader` / `lazy.action`，顶层不自动写 
 
 ## 指南与 Skill
 
-- [完整指南源码](docs/site/index.md) · [快速开始](docs/site/guide/getting-started.md)
-- [目录约定](docs/site/guide/directory-conventions.md) · [配置 API](docs/site/api/plugin-options.md)
+- [完整指南源码](docs/releases/0.1.0-beta.1/index.md) · [快速开始](docs/releases/0.1.0-beta.1/guide/getting-started.md)
+- [目录约定](docs/releases/0.1.0-beta.1/guide/directory-conventions.md) · [配置 API](docs/releases/0.1.0-beta.1/api/plugin-options.md)
 - [设计文档](docs/routecraft-design.md) · [Skill](skill/SKILL.md) · [更新记录](CHANGELOG.md)
 
 在**消费方项目根目录**用 `npx` 安装 RouteCraft 的 AI Skill，按提示选择 Codex、Claude Code 等代理（只安装技能，不安装 Vite 插件）：
 
 ```sh
-npx skills add alon-wu/routecraft --skill routecraft
+npx skills add https://github.com/alon-wu/routecraft/tree/v0.1.0-beta.1/skill --skill routecraft
 ```
 
-也可继续手动复制：将 `node_modules/vite-plugin-routecraft/skill/SKILL.md` 复制到 `.claude/skills/routecraft/SKILL.md`，或在 `CLAUDE.md` 引用 `@node_modules/vite-plugin-routecraft/skill/SKILL.md`。[安装指南](docs/site/skill.md)还提供固定版本的命令。
+也可继续手动复制：将 `node_modules/vite-plugin-routecraft/skill/SKILL.md` 复制到 `.claude/skills/routecraft/SKILL.md`，或在 `CLAUDE.md` 引用 `@node_modules/vite-plugin-routecraft/skill/SKILL.md`。详见 [Skill 安装指南](docs/releases/0.1.0-beta.1/skill.md)。
 
 指南使用 VitePress：在仓库根执行 `pnpm docs:dev` 启动开发站点，执行 `pnpm docs:build` 构建。站点默认 `base: '/'`，发布到子路径时通过 `DOCS_BASE` 设置；GitHub Pages 工作流会从部署配置读取该路径。
 
-在线文档首页 <https://alon-wu.github.io/routecraft/> 默认展示已发布到 npm 且有对应 Git 标签的最新版本（按 npm 发布时间，包括明确标注的 beta）。`/v/<版本号>/` 是固定版本入口；[开发预览 (main)](https://alon-wu.github.io/routecraft/main/) 跟随 `main` 分支。首次发布前首页展示开发预览。
+在线文档首页 <https://alon-wu.github.io/routecraft/> 展示 npm 最近发布的版本；`/v/<版本号>/` 固定到对应的 npm 版本。每个版本的正文维护在 `docs/releases/<版本号>/`，其演示由同版本 Git 标签构建。改正文字、补充已有功能的安装示例或更新站点样式，直接修订适用版本，无需发包。改变插件行为或向用户交付新的包内容时，一起准备新包与同号文档；只有 npm 发布成功后，该版本才会出现在站点。没有公开的分支预览。
 
 首次部署需在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，并将仓库 **About → Website** 设置为文档首页。新版本在 npm 可查询后推送匹配的 `v<版本号>` 标签；若已先推送标签，待 npm 发布后手动运行 `Deploy documentation` 以刷新首页。更新文档入口不需要重新发布 npm 包。
 

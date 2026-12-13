@@ -1,4 +1,8 @@
 import { defineConfig } from 'vitepress'
+import { fileURLToPath } from 'node:url'
+import pkg from '../../../package.json'
+
+const version = process.env.DOCS_VERSION ?? pkg.version
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -6,11 +10,15 @@ export default defineConfig({
   description: '面向 React Router Data Mode 的目录路由 Vite 插件',
   // GitHub Pages 工作流传入项目路径；本地开发默认使用站点根。
   base: process.env.DOCS_BASE ?? '/',
+  srcDir: `../releases/${version}`,
+  vite: {
+    publicDir: process.env.DOCS_PUBLIC_DIR ?? fileURLToPath(new URL('../public/', import.meta.url)),
+  },
   cleanUrls: true,
   lastUpdated: false,
   themeConfig: {
-    docVersions: (process.env.DOCS_VERSIONS ?? '').split(',').filter(Boolean),
-    docVersion: process.env.DOCS_VERSION ?? 'main',
+    docVersions: (process.env.DOCS_VERSIONS ?? version).split(',').filter(Boolean),
+    docVersion: version,
     docRoot: process.env.DOCS_ROOT ?? process.env.DOCS_BASE ?? '/',
     socialLinks: [
       { icon: 'github', link: 'https://github.com/alon-wu/routecraft' },

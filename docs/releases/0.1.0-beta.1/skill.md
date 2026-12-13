@@ -9,26 +9,26 @@ Skill 用于消费 RouteCraft 的应用项目，帮助代理避免套用 Next.js
 ::: code-group
 
 ```bash [npm]
-npx skills add alon-wu/routecraft --skill routecraft
+npx skills add https://github.com/alon-wu/routecraft/tree/v0.1.0-beta.1/skill --skill routecraft
 ```
 
 ```bash [pnpm]
-pnpm dlx skills add alon-wu/routecraft --skill routecraft
+pnpm dlx skills add https://github.com/alon-wu/routecraft/tree/v0.1.0-beta.1/skill --skill routecraft
 ```
 
 ```bash [Yarn]
-yarn dlx skills add alon-wu/routecraft --skill routecraft
+yarn dlx skills add https://github.com/alon-wu/routecraft/tree/v0.1.0-beta.1/skill --skill routecraft
 ```
 
 ```bash [Bun]
-bunx skills add alon-wu/routecraft --skill routecraft
+bunx skills add https://github.com/alon-wu/routecraft/tree/v0.1.0-beta.1/skill --skill routecraft
 ```
 
 :::
 
-这些命令使用 [Skills CLI](https://github.com/vercel-labs/skills) 从 GitHub 默认分支读取技能，不会安装或配置 Vite 插件。Yarn 标签使用现代 Yarn 的 `dlx`；Yarn Classic 用户可选择 npm 标签中的 `npx`。
+这些命令使用 [Skills CLI](https://github.com/vercel-labs/skills) 从与 npm 包对应的 `v0.1.0-beta.1` 标签读取技能，不会安装或配置 Vite 插件。Yarn 标签使用现代 Yarn 的 `dlx`；Yarn Classic 用户可选择 npm 标签中的 `npx`。
 
-若要固定到 `0.1.0-beta.1`，将命令中的 `alon-wu/routecraft` 换成 `https://github.com/alon-wu/routecraft/tree/v0.1.0-beta.1/skill`。安装后可在同一目录运行 `npx skills list` 查看结果。不想运行 CLI 时，仍可手动复制。
+安装后可在同一目录运行 `npx skills list` 查看结果。不想运行 CLI 时，仍可手动复制。
 
 ## Claude Code：手动复制到消费方
 

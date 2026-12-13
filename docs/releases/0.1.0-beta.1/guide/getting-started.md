@@ -10,7 +10,7 @@ RouteCraft 只生成 Data Mode 路由对象，不接管 Framework Mode，不需�
 
 ## 2. 安装依赖
 
-选择项目正在使用的包管理器，复制对应命令。四个标签安装的是同一版本：
+选择项目使用的包管理器。下列命令安装的都是 `vite-plugin-routecraft@0.1.0-beta.1`：
 
 ::: code-group
 

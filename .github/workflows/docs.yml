@@ -6,6 +6,7 @@ on:
     tags: ['v*']
     paths:
       - 'docs/site/**'
+      - 'docs/releases/**'
       - 'src/**'
       - 'scripts/**'
       - 'test/consumer-app/**'

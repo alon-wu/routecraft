@@ -4,17 +4,16 @@ const { theme } = useData()
 function change(event: Event) {
   const version = (event.target as HTMLSelectElement).value
   const base = theme.value.docRoot
-  window.location.assign(version === 'main' ? `${base}main/` : `${base}v/${version}/`)
+  window.location.assign(`${base}v/${version}/`)
 }
 </script>
 
 <template>
   <label class="version-picker">文档版本
-    <select aria-label="文档版本" :value="theme.docVersion" @change="change">
+    <select aria-label="文档版本" :disabled="theme.docVersions.length < 2" :value="theme.docVersion" @change="change">
       <option v-for="(version, i) in theme.docVersions" :key="version" :value="version" :selected="version === theme.docVersion">
         {{ version }}{{ i === 0 ? ' · 最新发布' : '' }}{{ /-beta(?:\.|$)/i.test(version) ? ' · Beta 测试版' : '' }}
       </option>
-      <option value="main" :selected="theme.docVersion === 'main'">开发预览 (main)</option>
     </select>
   </label>
 </template>
