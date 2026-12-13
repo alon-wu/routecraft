@@ -9,8 +9,9 @@ hero:
       text: 快速开始
       link: /guide/getting-started
     - theme: alt
-      text: 目录约定
-      link: /guide/directory-conventions
+      text: 打开路由实验室 ↗
+      link: /demo/
+      target: _blank
 features:
   - title: 五类目录
     details: 静态、动态、通配、分组与索引，用明确规则表达嵌套路由。
@@ -30,6 +31,7 @@ RouteCraft 是 **ESM Vite 插件**，目标为 React Router `^8.0.0` 的 **Data 
 
 ## 从问题出发
 
+- 想直接点一点？[实验说明与规则覆盖](./guide/lab.md)。
 - 新增页面：[目录约定](./guide/directory-conventions.md)与[属性文件](./guide/files.md)。
 - 配置元信息或 lazy：[路由配置](./guide/route-config.md)与[Lazy](./guide/lazy.md)。
 - 根节点为什么消失：[根节点](./guide/root-node.md)。
@@ -42,9 +44,9 @@ RouteCraft 是 **ESM Vite 插件**，目标为 React Router `^8.0.0` 的 **Data 
 在仓库根、VitePress 开发依赖已实际安装后执行：
 
 ```sh
-pnpm exec vitepress dev docs/site
-pnpm exec vitepress build docs/site
-pnpm exec vitepress preview docs/site
+npm run docs:dev
+npm run docs:build
+npm run docs:preview
 ```
 
-按需选择 dev 或 build；preview 需要先 build。配置位于 `docs/site/.vitepress/config.ts`，默认 `base: '/'`。部署到站点子路径时必须设为真实前缀。未预设 GitHub 地址、Pages 工作流或线上站点地址；部署状态须独立确认。
+按需选择 dev 或 build；两者都会先从实际插件压缩包构建演示。preview 需要先 build。Pages 工作流会设置真实的站点前缀，一起部署文档和演示。

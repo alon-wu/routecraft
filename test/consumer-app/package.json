@@ -1,0 +1,27 @@
+{
+  "name": "routecraft-consumer-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build:pages": "vite build --mode pages --base ./",
+    "preview": "vite preview --host 127.0.0.1",
+    "verify": "tsc --noEmit && vite build && node verify.mjs && node rules.mjs",
+    "browser": "node browser.mjs",
+    "pages:smoke": "node pages-smoke.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.4",
+    "routecraft": "file:./plugin-under-test.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.2",
+    "playwright-core": "1.66.0"
+  }
+}

@@ -146,6 +146,18 @@ Claude Code 可将 `skill/SKILL.md` 复制到消费方 `.claude/skills/routecraf
 
 CI 会在推送、PR 或手动触发时，在 Linux、Windows、macOS 和 Node 22.22.0、24 的组合下运行 `npm run check`，覆盖类型检查、测试、包构建、消费方类型验证、文档构建及发布压缩包验收。
 
+### 用独立应用做发布前验收
+
+[在线路由实验室](https://alon-wu.github.io/routecraft/demo/) 展示五种目录路由、嵌套布局、数据读写和错误边界。[消费方源码](./test/consumer-app/) 使用 `virtual:routecraft` 生成路由，不导入插件源码。除浏览器操作外，还逐项验收设计文档 R01–R21 的规则，检查错误码与生成结果。下列命令都在仓库根目录运行，需先安装本仓库依赖：
+
+| 命令 | 用途 |
+| --- | --- |
+| `npm run check:artifact` | 运行 `npm pack`，将应用复制到独立临时目录，只从 `.tgz` 安装插件，再执行消费方类型检查、客户端与 SSR 构建、内存路由导航。 |
+| `npm run test:consumer` | 在上述检查后，用本机安装的 **Google Chrome** 分别访问开发站和生产预览站，实际操作导航、提交笔记、刷新详情页，并检查 Devtools API 是否只在开发环境提供。 |
+| `npm run consumer:prepare` | 生成并保留已安装的临时应用。按输出的 `cd` 和 `npm run dev` 启动，在浏览器中手动验收。修改仓库里的示例或插件后，重新运行此命令生成新副本。 |
+
+CI 的六组任务均做压缩包消费方验收，Ubuntu / Node 24 另跑 Chrome 流程。首次安装需要网络或完整 npm 缓存。测试不会发布到 npm：应用自身标记为 `private`，且根包的 `files` 不含 `test/`；验收脚本还逐项检查实际压缩包，一旦发现 `test/` 文件就失败。
+
 ## 与 Framework Mode 的差异
 
 RouteCraft 生成 `RouteObject[]`，由应用调用 `createBrowserRouter`，属于 **Data Mode**。它不是 React Router Framework Mode，不提供服务器路由模块、服务端代码剥离或框架构建接管；也不使用 `@react-router/fs-routes` 的文件命名或 `routes.ts` DSL。不要把 `$id`、`_index`、扁平 `routes/dashboard.tsx` 当成等价写法。

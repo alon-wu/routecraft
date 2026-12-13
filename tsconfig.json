@@ -9,5 +9,5 @@
     "noEmit": true
   },
   "include": ["src/**/*.ts", "test/**/*.ts"],
-  "exclude": ["test/types", "node_modules", "dist"]
+  "exclude": ["test/types", "test/consumer-app", "node_modules", "dist"]
 }

@@ -13,6 +13,7 @@ export default defineConfig({
       { icon: 'github', link: 'https://github.com/alon-wu/routecraft' },
     ],
     nav: [
+      { text: '路由实验室', link: '/demo/', target: '_blank' },
       { text: '指南', link: '/guide/getting-started' },
       { text: 'API', link: '/api/plugin-options' },
       { text: 'Devtools', link: '/devtools' },

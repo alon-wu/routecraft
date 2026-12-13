@@ -9,3 +9,4 @@ routecraft.generated.d.ts
 .pnpm-store/
 docs/site/.vitepress/cache/
 docs/site/.vitepress/dist/
+docs/site/public/demo/

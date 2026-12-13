@@ -5,6 +5,12 @@ on:
     branches: [main]
     paths:
       - 'docs/site/**'
+      - 'src/**'
+      - 'scripts/**'
+      - 'test/consumer-app/**'
+      - 'test/types/consumer.ts'
+      - 'virtual.d.ts'
+      - 'tsconfig*.json'
       - '.github/workflows/docs.yml'
       - 'package.json'
       - 'pnpm-lock.yaml'
