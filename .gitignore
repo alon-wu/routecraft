@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.tgz
+*.tsbuildinfo
+routecraft.generated.d.ts
+.cache/
+.pnpm-store/
+docs/site/.vitepress/cache/
+docs/site/.vitepress/dist/
