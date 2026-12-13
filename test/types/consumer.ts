@@ -1,9 +1,9 @@
 // Resolve the built package through exports, never src paths or replacement declarations.
 import routecraft, { type RoutecraftOptions, type IdGenerator, type IdGeneratorContext,
   type DirKind, type LazyableKey, type LazyOptions as PublicLazyOptions,
-  type Diagnostic, type RoutecraftManifest } from 'routecraft'
-import { defineRoute, type RouteConfig, type LazyOptions } from 'routecraft/route'
-import 'routecraft/virtual'
+  type Diagnostic, type RoutecraftManifest } from 'vite-plugin-routecraft'
+import { defineRoute, type RouteConfig, type LazyOptions } from 'vite-plugin-routecraft/route'
+import 'vite-plugin-routecraft/virtual'
 import defaultRoutes, { routes } from 'virtual:routecraft'
 import aliasDefault, { routes as aliasRoutes } from 'virtual:routecraft/routes'
 import defaultManifest, { manifest } from 'virtual:routecraft/manifest'

@@ -8,14 +8,14 @@ RouteCraft 的包与配置使用 ESM；消费方建议使用 Vite React TypeScri
 
 ```ts
 /// <reference types="vite/client" />
-/// <reference types="routecraft/virtual" />
+/// <reference types="vite-plugin-routecraft/virtual" />
 ```
 
-确认该文件被 tsconfig 的 `include` 包含。`routecraft/virtual` 是包中的**类型入口**，不是运行时模块，不能写成：
+确认该文件被 tsconfig 的 `include` 包含。`vite-plugin-routecraft/virtual` 是包中的**类型入口**，不是运行时模块，不能写成：
 
 ```ts
 // 错误：不要将类型入口作为浏览器运行时依赖
-import 'routecraft/virtual'
+import 'vite-plugin-routecraft/virtual'
 ```
 
 另一种方式是在消费方 tsconfig 的 `compilerOptions.types` 加入对应类型名：
@@ -23,7 +23,7 @@ import 'routecraft/virtual'
 ```json
 {
   "compilerOptions": {
-    "types": ["vite/client", "routecraft/virtual"]
+    "types": ["vite/client", "vite-plugin-routecraft/virtual"]
   },
   "include": ["src"]
 }
@@ -52,7 +52,7 @@ Manifest 不含运行时 handle 值或函数，生产导入也会增加相应数
 
 ```ts
 // src/routes/about/route.ts
-import { defineRoute } from 'routecraft/route'
+import { defineRoute } from 'vite-plugin-routecraft/route'
 
 export default defineRoute({
   id: 'about-page',
@@ -65,7 +65,7 @@ export default defineRoute({
 
 ```ts
 // TS 可能接受，但 RouteCraft 的静态形状约束不接受
-import type { RouteConfig } from 'routecraft/route'
+import type { RouteConfig } from 'vite-plugin-routecraft/route'
 const config: RouteConfig = { id: 'about-page' }
 export default config // E303
 ```
@@ -75,7 +75,7 @@ export default config // E303
 ## 常见问题
 
 - 找不到 `virtual:routecraft`：先确认已安装构建后的包、类型引用所在文件被 include、消费方实际加载了插件。
-- 找不到 `routecraft/virtual`：检查包的类型导出和 `virtual.d.ts` 是否存在；不要改用未经确认的旧版本包。
+- 找不到 `vite-plugin-routecraft/virtual`：检查包的类型导出和 `virtual.d.ts` 是否存在；不要改用未经确认的旧版本包。
 - 属性模块导出失败：page、layout、loader 等需 default export；不支持仅命名导出。
 - React Router API 类型不匹配：检查实际安装的是 `^8`，不要用类型断言或 `skipLibCheck` 掩盖目标版本冲突。
 

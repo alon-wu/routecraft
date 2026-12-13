@@ -3,7 +3,7 @@
 ## 导入
 
 ```ts
-import { defineRoute, type RouteConfig, type LazyOptions } from 'routecraft/route'
+import { defineRoute, type RouteConfig, type LazyOptions } from 'vite-plugin-routecraft/route'
 ```
 
 `defineRoute` 是类型辅助函数，原样返回传入对象，不提供路由注册、运行时校验或默认值合并。插件入口 `routecraft` 用在 Vite 配置，`routecraft/route` 用在路由属性文件，两者不要混用。
@@ -12,7 +12,7 @@ import { defineRoute, type RouteConfig, type LazyOptions } from 'routecraft/rout
 
 ```ts
 // src/routes/users/[id]/route.ts
-import { defineRoute } from 'routecraft/route'
+import { defineRoute } from 'vite-plugin-routecraft/route'
 
 export default defineRoute({
   id: 'user-detail',

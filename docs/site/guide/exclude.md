@@ -8,7 +8,7 @@
 // vite.config.ts
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import routecraft from 'routecraft'
+import routecraft from 'vite-plugin-routecraft'
 
 export default defineConfig({
   plugins: [react(), routecraft({

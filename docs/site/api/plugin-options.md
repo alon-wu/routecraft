@@ -3,7 +3,7 @@
 ## 导入与调用
 
 ```ts
-import routecraft, { type RoutecraftOptions } from 'routecraft'
+import routecraft, { type RoutecraftOptions } from 'vite-plugin-routecraft'
 
 const options: RoutecraftOptions = {
   routesFolder: '/src/routes',
@@ -60,7 +60,7 @@ routecraft({
 ## idGenerator
 
 ```ts
-import type { IdGenerator } from 'routecraft'
+import type { IdGenerator } from 'vite-plugin-routecraft'
 
 const idGenerator: IdGenerator = ({ isRoot, relPath }) =>
   isRoot ? 'app-root' : `route:${relPath}`

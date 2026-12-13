@@ -27,7 +27,7 @@ features:
 
 RouteCraft 是 **ESM Vite 插件**，目标为 React Router `^8.0.0` 的 **Data Mode**。应用仍自行调用 `createBrowserRouter`，插件不接管 Framework Mode，也不提供服务端专属模块隔离。
 
-这里记录项目的使用约定，不表示已在 npm 发布或完成依赖兼容性验收。初次接入请先阅读[快速开始](./guide/getting-started.md)中的版本与本地包说明；发布前检查见[排障与发布验证](./guide/troubleshooting.md#发布前依赖与交付验证)。
+首次接入请阅读[快速开始](./guide/getting-started.md)。在导航栏的「文档版本」中可以选择开发版或带版本号的文档；版本号对应 Git 标签，该版本的实验室也使用同一份源码构建。
 
 ## 从问题出发
 

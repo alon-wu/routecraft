@@ -87,7 +87,7 @@ export default function DashboardLayout() {
 ## route.ts
 
 ```ts
-import { defineRoute } from 'routecraft/route'
+import { defineRoute } from 'vite-plugin-routecraft/route'
 
 export default defineRoute({
   id: 'user-detail',
@@ -128,7 +128,7 @@ lazy loader/action 只放在 `lazy.loader` / `lazy.action`，不要在路由顶�
 
 ## 完成检查
 
-- 确认 `src/vite-env.d.ts` 包含 `/// <reference types="routecraft/virtual" />`，并被 tsconfig include。
+- 确认 `src/vite-env.d.ts` 包含 `/// <reference types="vite-plugin-routecraft/virtual" />`，并被 tsconfig include。
 - 根据消费方脚本执行可用的类型检查和构建；只报告实际结果。
 - 开发服务器中用 RC 浮层检查 URL pattern、id、lazy；注入失败打开 `/__routecraft/`。
 - 目录、属性文件增删或 route.ts 变化会整页刷新；组件内容变更交给 Vite + React Fast Refresh。

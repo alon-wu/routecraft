@@ -4,33 +4,33 @@
 
 准备一个 Vite + React + TypeScript SPA，使用 ESM 配置。目标约束：Node >=22.22.0、Vite >=6、React / React DOM >=19.2.7、React Router `^8.0.0`。
 
-这些是目标兼容范围，不是已完成验证的版本清单。当前离线环境不能确认 npm 包可用性；不要降到 React Router v7 后仍声称符合此指南。实际安装版本必须在发布前通过类型与运行验证。
+这些是目标兼容范围，不是已完成验证的版本清单；不要降到 React Router v7 后仍声称符合此指南。
 
 RouteCraft 只生成 Data Mode 路由对象，不接管 Framework Mode，不需要 `@react-router/fs-routes`。
 
 ## 2. 安装依赖
 
-尚未确认 registry 发布状态时，先完成 RouteCraft 仓库自身的安装与构建，再从消费方项目安装本地包。选择一种包管理器，替换相对路径：
+选择一种包管理器，安装此指南对应的测试版本：
 
 ```sh
-pnpm add file:../routecraft
+pnpm add -D vite-plugin-routecraft@0.1.0-beta.1
 pnpm add react@">=19.2.7" react-dom@">=19.2.7" react-router@"^8.0.0"
 pnpm add -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react-dom
 ```
 
 ```sh
-npm install file:../routecraft
+npm install -D vite-plugin-routecraft@0.1.0-beta.1
 npm install react@">=19.2.7" react-dom@">=19.2.7" react-router@"^8.0.0"
 npm install -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react-dom
 ```
 
 ```sh
-yarn add file:../routecraft
+yarn add -D vite-plugin-routecraft@0.1.0-beta.1
 yarn add react@">=19.2.7" react-dom@">=19.2.7" react-router@"^8.0.0"
 yarn add -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react-dom
 ```
 
-只有确认目标版本已发布后，才用 `routecraft@<已验证版本>` 替代本地路径。命令依赖可用网络或完整离线缓存；安装失败不代表可以跳过版本验收。
+希望跟随测试渠道时可将精确版本换为 `@beta`。仓库名仍是 `routecraft`，不是 npm 安装名；插件生成的虚拟模块仍使用 `virtual:routecraft`。
 
 ## 3. 启用插件与类型
 
@@ -38,7 +38,7 @@ yarn add -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react
 // vite.config.ts
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import routecraft from 'routecraft'
+import routecraft from 'vite-plugin-routecraft'
 
 export default defineConfig({
   plugins: [react(), routecraft()],
@@ -48,10 +48,10 @@ export default defineConfig({
 ```ts
 // src/vite-env.d.ts
 /// <reference types="vite/client" />
-/// <reference types="routecraft/virtual" />
+/// <reference types="vite-plugin-routecraft/virtual" />
 ```
 
-`vite-env.d.ts` 必须在消费方 tsconfig 的 `include` 范围内。此类型入口不是运行时模块，不要在 `main.tsx` 写 `import 'routecraft/virtual'`。
+`vite-env.d.ts` 必须在消费方 tsconfig 的 `include` 范围内。此类型入口不是运行时模块，不要在 `main.tsx` 写 `import 'vite-plugin-routecraft/virtual'`。
 
 ## 4. 创建首页与布局
 

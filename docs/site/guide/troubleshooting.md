@@ -47,7 +47,7 @@ export default config
 
 ```ts
 // 正例
-import { defineRoute } from 'routecraft/route'
+import { defineRoute } from 'vite-plugin-routecraft/route'
 export default defineRoute({ id: 'about' })
 ```
 
@@ -66,7 +66,7 @@ TypeScript 找不到虚拟模块时，给被 include 的 `src/vite-env.d.ts` 加
 
 ```ts
 /// <reference types="vite/client" />
-/// <reference types="routecraft/virtual" />
+/// <reference types="vite-plugin-routecraft/virtual" />
 ```
 
 不要把 `routecraft/virtual` 当运行时模块导入；检查实际安装包是否带相应类型导出，见[TypeScript](./typescript.md)。
@@ -80,7 +80,7 @@ W013 表示其他配置改变了最终 Vite root，插件已重算扫描目录�
 ```ts
 import { resolve } from 'node:path'
 import { defineConfig, searchForWorkspaceRoot } from 'vite'
-import routecraft from 'routecraft'
+import routecraft from 'vite-plugin-routecraft'
 
 export default defineConfig({
   plugins: [routecraft({ routesFolder: '../shared/routes' })],
@@ -103,7 +103,7 @@ export default defineConfig({
 3. 在仓库按实际脚本执行类型检查、测试与包构建。运行真实 Vite dev / build 消费方，覆盖默认 eager、单属性 lazy、项目外扫描根与错误修复闭环。
 4. 检查 `virtual:routecraft` 与 Manifest 的 generation 同步，生成失败时没有回放旧树；核对 Devtools 浮层与 `/__routecraft/` 回退，确认 build / preview 不注册面板。
 5. 执行 VitePress 构建，检查导航、内部链接、部署 base。用夹具生成示例并人工对照指南目录与 URL。
-6. 检查实际产物与包清单：ESM 导出、`routecraft/route`、仅类型入口 `routecraft/virtual`、`virtual.d.ts`、README、CHANGELOG、`skill/`。确认 License、包权限与发布状态，才能记录发行版本。
+6. 检查实际产物与包清单：ESM 导出、`vite-plugin-routecraft/route`、仅类型入口 `vite-plugin-routecraft/virtual`、`virtual.d.ts`、README、CHANGELOG、`skill/`。确认 License、包权限与发布状态，才能记录发行版本。
 
 如需命令示例，依赖已可用后可运行：
 

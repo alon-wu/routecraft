@@ -1,4 +1,4 @@
 import { defineConfig } from 'vite'
-import routecraft from 'routecraft'
+import routecraft from 'vite-plugin-routecraft'
 
 export default defineConfig({ plugins: [routecraft()] })

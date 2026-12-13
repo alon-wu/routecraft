@@ -16,7 +16,7 @@ src/routes/users/[id]/
 
 ```ts
 // src/routes/users/[id]/route.ts
-import { defineRoute } from 'routecraft/route'
+import { defineRoute } from 'vite-plugin-routecraft/route'
 
 export default defineRoute({
   lazyOptions: {

@@ -13,7 +13,7 @@ declare module 'virtual:routecraft/routes' {
 }
 
 declare module 'virtual:routecraft/manifest' {
-  import type { RoutecraftManifest } from 'routecraft'
+  import type { RoutecraftManifest } from 'vite-plugin-routecraft'
   const manifest: RoutecraftManifest
   export { manifest }
   export default manifest

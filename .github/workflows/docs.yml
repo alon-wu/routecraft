@@ -3,6 +3,7 @@ name: Deploy documentation
 on:
   push:
     branches: [main]
+    tags: ['v*']
     paths:
       - 'docs/site/**'
       - 'src/**'
@@ -31,6 +32,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -38,7 +42,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: actions/configure-pages@v5
         id: pages
-      - run: pnpm docs:build
+      - run: bash scripts/build-versioned-docs.sh
         env:
           DOCS_BASE: ${{ steps.pages.outputs.base_path }}/
       - uses: actions/upload-pages-artifact@v3

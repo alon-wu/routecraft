@@ -2,14 +2,16 @@
 
 本文仅记录交付变更，不表示已在 npm 发布。设计文档的修订号不是包版本。
 
-## 未发布
+## 0.1.0-beta.1
+
+- 首次以 `vite-plugin-routecraft` 为 npm 包名，保留 `virtual:routecraft` 模块 ID。站点提供开发版及 Git 标签对应的文档与演示。
 
 ### 文档与技能
 
 - 新增简体中文 README、完整 VitePress guide / api / Devtools / Skill 指南与站点配置。
 - 新增 `skill/SKILL.md`，约束消费方代理遵循目录白名单、Data Mode 和客户端安全边界。
 - 明确全局配置只有四项、lazy 默认 eager、结构字段必须字面量、根节点默认 `__root`。
-- 说明 `routecraft/virtual` 类型引用、Devtools `/__routecraft/` 回退与结构变更 full reload。
+- 说明 `vite-plugin-routecraft/virtual` 类型引用、Devtools `/__routecraft/` 回退与结构变更 full reload。
 
 ### 兼容性与校验
 
@@ -20,6 +22,6 @@
 
 ### 发布状态
 
-- 尚未发布到 npm。
+- npm 测试渠道：`beta`；不作为稳定版发布。
 - 已完成本地类型检查、构建、消费端类型检查、文档构建、包内容检查，以及压缩包独立安装、客户端/SSR 构建和路由运行验证。
-- 最终发布仍以完整 `npm run check` 通过为准。当前执行环境禁止本机端口监听，真实 HTTP/HMR 集成测试尚未通过，不能据此标记为已完成发布验收。
+- 消费方规则测试与浏览器测试通过 GitHub Actions 执行；发布前复验完整 `npm run check`。

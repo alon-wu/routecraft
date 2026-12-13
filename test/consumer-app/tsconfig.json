@@ -7,7 +7,7 @@
     "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
-    "types": ["node", "react", "vite/client", "routecraft/virtual"]
+    "types": ["node", "react", "vite/client", "vite-plugin-routecraft/virtual"]
   },
   "include": ["src", "vite.config.ts", "consumer-contract.ts"]
 }

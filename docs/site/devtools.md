@@ -48,7 +48,7 @@ HTML 注入可能被框架接管，或应用没有常规 HTML 入口。此时直
 
 ```ts
 // 保留消费方其他插件
-import routecraft from 'routecraft'
+import routecraft from 'vite-plugin-routecraft'
 
 routecraft({ devtools: false })
 ```

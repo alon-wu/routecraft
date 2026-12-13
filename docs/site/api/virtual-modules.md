@@ -29,15 +29,15 @@ export default function App() {
 
 ```ts
 /// <reference types="vite/client" />
-/// <reference types="routecraft/virtual" />
+/// <reference types="vite-plugin-routecraft/virtual" />
 ```
 
-确保该文件被 tsconfig include。另一种用法是在消费方原有 `compilerOptions.types` 中合并加入 `"routecraft/virtual"`，保留其他条目。
+确保该文件被 tsconfig include。另一种用法是在消费方原有 `compilerOptions.types` 中合并加入 `"vite-plugin-routecraft/virtual"`，保留其他条目。
 
-`routecraft/virtual` 仅提供声明，不是运行时模块。反例：
+`vite-plugin-routecraft/virtual` 仅提供声明，不是运行时模块。反例：
 
 ```ts
-import 'routecraft/virtual' // 错误：不要让浏览器导入类型入口
+import 'vite-plugin-routecraft/virtual' // 错误：不要让浏览器导入类型入口
 ```
 
 默认不写 `routecraft.generated.d.ts`，不要求提交任何生成类型文件。虚拟模块导入只能在启用插件的 Vite 环境中解析；单独运行未经 Vite 处理的 Node 脚本不能直接解析此协议。

@@ -23,7 +23,7 @@ ID 用于标识路由节点，与 URL 不是同一概念；分组名虽不进入
 
 ```ts
 // src/routes/users/[id]/route.ts
-import { defineRoute } from 'routecraft/route'
+import { defineRoute } from 'vite-plugin-routecraft/route'
 
 export default defineRoute({ id: 'user-detail' })
 ```
@@ -37,7 +37,7 @@ export default defineRoute({ id: 'user-detail' })
 ```ts
 // vite.config.ts
 import { defineConfig } from 'vite'
-import routecraft, { type IdGenerator } from 'routecraft'
+import routecraft, { type IdGenerator } from 'vite-plugin-routecraft'
 
 const idGenerator: IdGenerator = ({ isRoot, relPath }) =>
   isRoot ? 'app-root' : `route:${relPath}`

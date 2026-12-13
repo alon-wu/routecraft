@@ -9,10 +9,14 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: false,
   themeConfig: {
+    docVersions: (process.env.DOCS_VERSIONS ?? '').split(',').filter(Boolean),
+    docVersion: process.env.DOCS_VERSION ?? 'main',
+    docRoot: process.env.DOCS_ROOT ?? process.env.DOCS_BASE ?? '/',
     socialLinks: [
       { icon: 'github', link: 'https://github.com/alon-wu/routecraft' },
     ],
     nav: [
+      { component: 'VersionPicker' },
       { text: '路由实验室', link: '/demo/', target: '_blank' },
       { text: '指南', link: '/guide/getting-started' },
       { text: 'API', link: '/api/plugin-options' },

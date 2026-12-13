@@ -6,7 +6,7 @@
 
 ```ts
 // src/routes/users/[id]/route.ts
-import { defineRoute } from 'routecraft/route'
+import { defineRoute } from 'vite-plugin-routecraft/route'
 
 export default defineRoute({
   id: 'user-detail',
@@ -44,7 +44,7 @@ export default {
 业务属性可以引用导入值，但结构字段必须在源码中就能确定。
 
 ```ts
-import { defineRoute } from 'routecraft/route'
+import { defineRoute } from 'vite-plugin-routecraft/route'
 
 export default defineRoute({
   handle: { title: '搜索' },
@@ -109,7 +109,7 @@ export default {
 ## Lazy 按属性选择
 
 ```ts
-import { defineRoute } from 'routecraft/route'
+import { defineRoute } from 'vite-plugin-routecraft/route'
 
 export default defineRoute({
   lazyOptions: {

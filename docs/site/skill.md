@@ -8,7 +8,7 @@ Skill 用于消费 RouteCraft 的应用项目，帮助代理避免套用 Next.js
 
 ```sh
 mkdir -p .claude/skills/routecraft
-cp node_modules/routecraft/skill/SKILL.md .claude/skills/routecraft/SKILL.md
+cp node_modules/vite-plugin-routecraft/skill/SKILL.md .claude/skills/routecraft/SKILL.md
 ```
 
 检查实际复制内容后按团队约定提交。更新 RouteCraft 后，手动同步技能文件，避免目录白名单或诊断规则过期。
@@ -20,20 +20,20 @@ cp node_modules/routecraft/skill/SKILL.md .claude/skills/routecraft/SKILL.md
 不想维护副本时，在消费方已有 `CLAUDE.md` 添加：
 
 ```text
-@node_modules/routecraft/skill/SKILL.md
+@node_modules/vite-plugin-routecraft/skill/SKILL.md
 ```
 
 这是代理的文件引用，不是应用运行时导入。路径以消费方实际安装布局为准；依赖不存在时代理无法读取。不要直接覆盖消费方已有的 CLAUDE.md。
 
 ## Cursor、Codex 等代理
 
-按代理支持的技能或项目指令机制引用 `node_modules/routecraft/skill/SKILL.md`，或者显式要求代理先读取该文件。这里不假定所有工具都使用 `.claude/skills` 或相同的自动发现目录。
+按代理支持的技能或项目指令机制引用 `node_modules/vite-plugin-routecraft/skill/SKILL.md`，或者显式要求代理先读取该文件。这里不假定所有工具都使用 `.claude/skills` 或相同的自动发现目录。
 
 可复制的任务描述：
 
 ```text
 先读取 vite.config 中 RouteCraft 的 routesFolder、exclude，
-再读取 node_modules/routecraft/skill/SKILL.md。
+再读取 node_modules/vite-plugin-routecraft/skill/SKILL.md。
 新增 dashboard 页面与默认子页，遵守 Data Mode 目录约定，
 不要手写路由表，也不要编辑 virtual:routecraft 的生成结果。
 ```

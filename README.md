@@ -5,13 +5,13 @@
 
 [在线文档](https://alon-wu.github.io/routecraft/) · [GitHub](https://github.com/alon-wu/routecraft)
 
-![npm 状态未验证](https://img.shields.io/badge/npm-unverified-lightgrey)
+[![npm beta](https://img.shields.io/npm/v/vite-plugin-routecraft/beta)](https://www.npmjs.com/package/vite-plugin-routecraft)
 ![Node 至少 22.22.0](https://img.shields.io/badge/node-%3E%3D22.22.0-brightgreen)
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
 
 面向 **React Router Data Mode** 的 ESM Vite 插件：把严格约定的目录转换成 `RouteObject[]`，无需手写路由表。
 
-> 当前为 `0.1.0` 发布候选，尚未发布到 npm。本地已锁定并验证 Node 24.14.0、Vite 8.4.2、React / React DOM 19.3.1、React Router 8.5.4、TypeScript 5.9.3 和 VitePress 1.6.4，包含发布压缩包的独立安装、类型检查、客户端 / SSR 构建与路由运行。声明支持范围为 Node >=22.22.0、Vite >=6、React / React DOM >=19.2.7、React Router `^8.0.0`；上述单组版本验证不等于完整范围都已验证。正式发布前仍须通过完整 `npm run check`，并确认 npm 包名、版本与发布权限。
+> 首个公开测试版本为 `0.1.0-beta.1`，使用 `beta` 而不是 `latest` 安装。主要验收组合是 Node 22.22 / 24、Vite 8.4.2、React 19.3.1 与 React Router 8.5.4，不代表所有 peer 版本组合均已验证。
 
 ## 特性
 
@@ -24,30 +24,30 @@
 
 ## 安装
 
-先在本仓库执行 `pnpm install --frozen-lockfile` 和 `npm run check`，再在**消费方 Vite + React + TypeScript 项目**安装验收生成的压缩包。将路径替换为实际仓库路径：
+在消费方 Vite + React + TypeScript 项目中安装：
 
 ```sh
 # pnpm
-pnpm add file:../routecraft/.cache/release/routecraft-0.1.0.tgz
+pnpm add -D vite-plugin-routecraft@beta
 pnpm add react@">=19.2.7" react-dom@">=19.2.7" react-router@"^8.0.0"
 pnpm add -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react-dom
 ```
 
 ```sh
 # npm
-npm install file:../routecraft/.cache/release/routecraft-0.1.0.tgz
+npm install -D vite-plugin-routecraft@beta
 npm install react@">=19.2.7" react-dom@">=19.2.7" react-router@"^8.0.0"
 npm install -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react-dom
 ```
 
 ```sh
 # yarn
-yarn add file:../routecraft/.cache/release/routecraft-0.1.0.tgz
+yarn add -D vite-plugin-routecraft@beta
 yarn add react@">=19.2.7" react-dom@">=19.2.7" react-router@"^8.0.0"
 yarn add -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react-dom
 ```
 
-确认 registry 已有目标版本后，才可将 `file:../routecraft/.cache/release/routecraft-0.1.0.tgz` 替换为 `routecraft@<已验证版本>`。当前离线环境无法确认 registry 状态；上述命令需要可用网络或完整离线缓存。
+若要复现此版本，将 `@beta` 换成 `@0.1.0-beta.1`。本地未发布改动可用 `npm run test:consumer` 从实际压缩包验收。
 
 ## 最小接入
 
@@ -55,7 +55,7 @@ yarn add -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react
 // vite.config.ts
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import routecraft from 'routecraft'
+import routecraft from 'vite-plugin-routecraft'
 
 export default defineConfig({
   plugins: [react(), routecraft()],
@@ -65,7 +65,7 @@ export default defineConfig({
 ```ts
 // src/vite-env.d.ts
 /// <reference types="vite/client" />
-/// <reference types="routecraft/virtual" />
+/// <reference types="vite-plugin-routecraft/virtual" />
 ```
 
 ```tsx
@@ -138,7 +138,7 @@ lazy loader/action 仅生成 `lazy.loader` / `lazy.action`，顶层不自动写 
 - [目录约定](docs/site/guide/directory-conventions.md) · [配置 API](docs/site/api/plugin-options.md)
 - [设计文档](docs/routecraft-design.md) · [Skill](skill/SKILL.md) · [更新记录](CHANGELOG.md)
 
-Claude Code 可将 `skill/SKILL.md` 复制到消费方 `.claude/skills/routecraft/SKILL.md`，或在消费方 `CLAUDE.md` 写 `@node_modules/routecraft/skill/SKILL.md`。其他代理请按工具的技能加载方式引用同一文件。
+Claude Code 可将 `skill/SKILL.md` 复制到消费方 `.claude/skills/routecraft/SKILL.md`，或在消费方 `CLAUDE.md` 写 `@node_modules/vite-plugin-routecraft/skill/SKILL.md`。其他代理请按工具的技能加载方式引用同一文件。
 
 指南使用 VitePress：在仓库根执行 `pnpm docs:dev` 启动开发站点，执行 `pnpm docs:build` 构建。站点默认 `base: '/'`，发布到子路径时通过 `DOCS_BASE` 设置；GitHub Pages 工作流会从部署配置读取该路径。
 
@@ -167,7 +167,7 @@ RouteCraft 生成 `RouteObject[]`，由应用调用 `createBrowserRouter`，属�
 - 实际解析并锁定 Node、Vite、React Router `^8` 及 VitePress 的可用版本，检查 peer 范围。
 - 分别用选定 React Router 类型和真实运行时验收 `LazyRouteObject`、`lazy.middleware`、无顶层 loader/action 自动占位的生成形状；8.5.4 的已有 GET / POST 结果不代表其他版本或场景已验证。
 - 执行类型检查、测试、包与站点构建；人工核对指南目录树与夹具。
-- 检查包导出、`routecraft/virtual`、Skill 打包内容、License 与实际发布权限。
+- 检查包导出、`vite-plugin-routecraft/virtual`、Skill 打包内容、License 与实际发布权限。
 
 ## License
 

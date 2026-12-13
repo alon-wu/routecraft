@@ -3,14 +3,14 @@ import { readFile, readdir, realpath } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
-import routecraft from 'routecraft'
-import { defineRoute } from 'routecraft/route'
+import routecraft from 'vite-plugin-routecraft'
+import { defineRoute } from 'vite-plugin-routecraft/route'
 
 assert.equal(typeof routecraft, 'function')
 const config = { id: 'book-detail', lazyOptions: { loader: true } }
 assert.equal(defineRoute(config), config)
-const installed = await realpath(fileURLToPath(import.meta.resolve('routecraft/package.json')))
-assert.equal(installed, path.join(await realpath('.'), 'node_modules', 'routecraft', 'package.json'),
+const installed = await realpath(fileURLToPath(import.meta.resolve('vite-plugin-routecraft/package.json')))
+assert.equal(installed, path.join(await realpath('.'), 'node_modules', 'vite-plugin-routecraft', 'package.json'),
   '插件必须来自消费方的 node_modules，不能链接回源码仓库')
 
 const assets = (await readdir('dist/assets')).filter(file => file.endsWith('.js'))

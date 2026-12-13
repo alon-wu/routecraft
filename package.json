@@ -1,6 +1,6 @@
 {
-  "name": "routecraft",
-  "version": "0.1.0",
+  "name": "vite-plugin-routecraft",
+  "version": "0.1.0-beta.1",
   "description": "File-system routing for Vite and React Router Data Mode, with development-time route inspection.",
   "type": "module",
   "license": "MIT",
@@ -48,6 +48,7 @@
     "routecraft"
   ],
   "publishConfig": {
+    "tag": "beta",
     "access": "public"
   },
   "scripts": {

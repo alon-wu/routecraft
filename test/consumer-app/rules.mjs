@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createServer } from 'vite'
-import routecraft from 'routecraft'
+import routecraft from 'vite-plugin-routecraft'
 
 const page = 'export default function Page() { return null }'
 const cfg = value => `export default ${value}`
