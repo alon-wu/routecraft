@@ -27,8 +27,8 @@ export function writeFiles(directory: string, files: Files): void {
 }
 
 export async function withFixture<T>(files: Files, run: (fixture: Fixture) => T | Promise<T>): Promise<T> {
-  // 与 Vite 使用同一真实路径，避免 macOS 临时目录的符号链接影响断言和监听检查。
-  const directory = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'routecraft-test-')))
+  // 与 Vite 使用同一真实路径，包括 macOS 临时目录链接和 Windows 8.3 短路径。
+  const directory = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'routecraft-test-')))
   const root = path.join(directory, 'app')
   const routes = path.join(root, 'src/routes')
   try {

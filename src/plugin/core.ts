@@ -98,7 +98,9 @@ export function createCorePlugin(user: RoutecraftOptions): { plugin: Plugin; sta
   function schedule(): void {
     if (closed) return
     if (timer) clearTimeout(timer)
-    timer = setTimeout(() => { timer = undefined; if (!closed) publish(true) }, 25)
+    // Chokidar suppresses repeat change events on the same file for 50 ms.
+    // Read after that window so a coalesced final edit is included in the snapshot.
+    timer = setTimeout(() => { timer = undefined; if (!closed) publish(true) }, 75)
   }
 
   function onFile(event: string, file: string): void {

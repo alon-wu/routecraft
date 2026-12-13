@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { build, searchForWorkspaceRoot, type InlineConfig } from 'vite'
+import { build, normalizePath, searchForWorkspaceRoot, type InlineConfig } from 'vite'
 import { describe, expect, it } from 'vitest'
 import routecraft from '../src/index.js'
 import { PAGE, withFixture } from './helpers.js'
@@ -14,8 +14,8 @@ describe('real Vite root resolution and external file imports', () => {
       const config: InlineConfig = explicit ? { server: { fs: { allow: [f.root] } } } : {}
       await withServer(f, { routesFolder: '../shared/routes' }, config, async (server, origin) => {
         const expectedExisting = explicit ? f.root : searchForWorkspaceRoot(process.cwd())
-        expect(server.config.server.fs.allow).toContain(expectedExisting)
-        expect(server.config.server.fs.allow).toContain(external)
+        expect(server.config.server.fs.allow).toContain(normalizePath(expectedExisting))
+        expect(server.config.server.fs.allow).toContain(normalizePath(external))
         const module = await server.ssrLoadModule(ROUTES)
         expect(runtimeIds(module.default)).toEqual(['__root', 'outside'])
         expect(module.default[0].loader()).toBe('outside-loader')
@@ -23,9 +23,10 @@ describe('real Vite root resolution and external file imports', () => {
         expect(transformed).not.toBeNull()
         expect(transformed!.code).not.toMatch(/(?:from\s*|import\s*\()\s*["']file:/)
         expect(transformed!.code).toContain('/@fs/')
-        const outsideTransform = await server.transformRequest(`/@fs/${path.join(external, 'page.tsx')}`)
+        const outsideUrl = `/@fs/${normalizePath(path.join(external, 'page.tsx'))}`
+        const outsideTransform = await server.transformRequest(outsideUrl)
         expect(outsideTransform?.code).toContain('function Page')
-        const response = await fetch(`${origin}/@fs/${path.join(external, 'page.tsx')}`)
+        const response = await fetch(`${origin}${outsideUrl}`)
         expect(response.status).toBe(200)
         expect((await manifest(server)).ok).toBe(true)
       })
@@ -64,7 +65,7 @@ describe('real Vite root resolution and external file imports', () => {
       const root = rootMode === 'omitted' ? undefined : path.relative(process.cwd(), f.root)
       const routesFolder = rootMode === 'omitted' ? path.relative(process.cwd(), f.routes) : undefined
       await withServer(f, { routesFolder }, { root }, async server => {
-        expect(server.config.root).toBe(rootMode === 'omitted' ? process.cwd() : f.root)
+        expect(server.config.root).toBe(normalizePath(rootMode === 'omitted' ? process.cwd() : f.root))
         const current = await manifest(server)
         expect(current.ok).toBe(true)
         expect((await server.ssrLoadModule(ROUTES)).default[0].Component()).toBeNull()
