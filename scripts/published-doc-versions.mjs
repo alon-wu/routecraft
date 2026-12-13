@@ -6,7 +6,9 @@ import { pathToFileURL } from 'node:url'
 export function publishedDocVersions(tags, metadata) {
   const { versions, time } = metadata
   if (!versions || !time) throw new Error('npm metadata is missing versions or publication dates')
-  const published = Object.keys(versions)
+  // npm staged publishing can leave a temporary stub in the packument.
+  // It is not a package release, even if it has a timestamp and tarball.
+  const published = Object.keys(versions).filter(version => versions[version].stub !== true)
   for (const version of published) {
     if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(version) ||
         !tags.includes(`v${version}`) || !Number.isFinite(Date.parse(time[version]))) {

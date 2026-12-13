@@ -18,3 +18,17 @@ test('does not require a stable release, and never selects an unpublished tag', 
 test('refuses to silently omit a published version without a tag', () => {
   assert.throws(() => publishedDocVersions(['v1.0.0'], metadata), /v1\.1\.0-beta\.1/)
 })
+test('excludes npm staging stubs before checking release tags', () => {
+  const beta = '0.1.0-beta.1'
+  const stage = '0.0.0-stage'
+  const registry = {
+    versions: { [stage]: { stub: true }, [beta]: {} },
+    time: { [stage]: '2026-12-13T12:22:58Z', [beta]: '2026-12-13T12:25:04Z' },
+  }
+  assert.deepEqual(publishedDocVersions([`v${beta}`], registry), [beta])
+  assert.deepEqual(publishedDocVersions([`v${beta}`, `v${stage}`], registry), [beta])
+  // The same version string without npm's stub marker is an ordinary prerelease.
+  assert.throws(() => publishedDocVersions([`v${beta}`], {
+    ...registry, versions: { [stage]: {}, [beta]: {} },
+  }), /v0\.0\.0-stage/)
+})
