@@ -2,7 +2,35 @@
 
 Skill 用于消费 RouteCraft 的应用项目，帮助代理避免套用 Next.js、Remix 或 React Router Framework Mode 的目录习惯。它提供工作规则，不自动安装插件或修改应用代码。
 
-## Claude Code：复制到消费方
+## 推荐：在消费方项目中安装
+
+在使用 RouteCraft 的**应用项目根目录**执行，按提示选择目标代理与项目级安装：
+
+::: code-group
+
+```bash [npm]
+npx skills add alon-wu/routecraft --skill routecraft
+```
+
+```bash [pnpm]
+pnpm dlx skills add alon-wu/routecraft --skill routecraft
+```
+
+```bash [Yarn]
+yarn dlx skills add alon-wu/routecraft --skill routecraft
+```
+
+```bash [Bun]
+bunx skills add alon-wu/routecraft --skill routecraft
+```
+
+:::
+
+这些命令使用 [Skills CLI](https://github.com/vercel-labs/skills) 从 GitHub 默认分支读取技能，不会安装或配置 Vite 插件。Yarn 标签使用现代 Yarn 的 `dlx`；Yarn Classic 用户可选择 npm 标签中的 `npx`。
+
+若要固定到 `0.1.0-beta.1`，将命令中的 `alon-wu/routecraft` 换成 `https://github.com/alon-wu/routecraft/tree/v0.1.0-beta.1/skill`。安装后可在同一目录运行 `npx skills list` 查看结果。不想运行 CLI 时，仍可手动复制。
+
+## Claude Code：手动复制到消费方
 
 确认已安装的 RouteCraft 包包含 `skill/SKILL.md`。在**消费方项目根**执行：
 

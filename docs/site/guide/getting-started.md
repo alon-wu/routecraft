@@ -10,25 +10,35 @@ RouteCraft 只生成 Data Mode 路由对象，不接管 Framework Mode，不需�
 
 ## 2. 安装依赖
 
-选择一种包管理器，安装此指南对应的测试版本：
+选择项目正在使用的包管理器，复制对应命令。四个标签安装的是同一版本：
 
-```sh
-pnpm add -D vite-plugin-routecraft@0.1.0-beta.1
-pnpm add react@">=19.2.7" react-dom@">=19.2.7" react-router@"^8.0.0"
-pnpm add -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react-dom
-```
+::: code-group
 
-```sh
+```bash [npm]
 npm install -D vite-plugin-routecraft@0.1.0-beta.1
 npm install react@">=19.2.7" react-dom@">=19.2.7" react-router@"^8.0.0"
 npm install -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react-dom
 ```
 
-```sh
+```bash [pnpm]
+pnpm add -D vite-plugin-routecraft@0.1.0-beta.1
+pnpm add react@">=19.2.7" react-dom@">=19.2.7" react-router@"^8.0.0"
+pnpm add -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react-dom
+```
+
+```bash [Yarn]
 yarn add -D vite-plugin-routecraft@0.1.0-beta.1
 yarn add react@">=19.2.7" react-dom@">=19.2.7" react-router@"^8.0.0"
 yarn add -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react-dom
 ```
+
+```bash [Bun]
+bun add -d vite-plugin-routecraft@0.1.0-beta.1
+bun add react@">=19.2.7" react-dom@">=19.2.7" react-router@"^8.0.0"
+bun add -d vite@">=6" @vitejs/plugin-react typescript @types/react @types/react-dom
+```
+
+:::
 
 希望跟随测试渠道时可将精确版本换为 `@beta`。仓库名仍是 `routecraft`，不是 npm 安装名；插件生成的虚拟模块仍使用 `virtual:routecraft`。
 

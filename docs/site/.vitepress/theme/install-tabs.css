@@ -1,0 +1,32 @@
+/* Use the native VitePress radio group, copy button and theme colours. */
+.vp-code-group .tabs label[data-title="npm"] {
+  --pm-color: #cb3837;
+  --pm-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1 1h14v14H1z M4 4v8h4V6h2v6h2V4z'/%3E%3C/svg%3E");
+}
+.vp-code-group .tabs label[data-title="pnpm"] {
+  --pm-color: #c48610;
+  --pm-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M0 0h5v5H0zm6 0h5v5H6zm6 0h5v5h-5zm-6 6h5v5H6zm6 0h5v5h-5zM0 12h5v5H0zm6 0h5v5H6zm6 0h5v5h-5z'/%3E%3C/svg%3E");
+}
+.vp-code-group .tabs label[data-title="Yarn"] {
+  --pm-color: #278aba;
+  --pm-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='8' cy='9' r='6.2'/%3E%3Cpath d='M4 5l8 7M7 3l7 6M2 10l6-5M4 13l6-5M9 15c0 4 6 4 9 0'/%3E%3C/svg%3E");
+}
+.vp-code-group .tabs label[data-title="Bun"] {
+  --pm-color: var(--vp-c-text-2);
+  --pm-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 1c1 3 8 4 8 10 0 4-3 6-8 6s-8-2-8-6c0-5 5-6 8-10Zm-4 9a1 1 0 1 0 2 0 1 1 0 0 0-2 0Zm6 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0ZM8 12a2 2 0 0 0 4 0Z'/%3E%3C/svg%3E");
+}
+.vp-code-group .tabs label:is([data-title="npm"], [data-title="pnpm"], [data-title="Yarn"], [data-title="Bun"])::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: .45em;
+  vertical-align: -.12em;
+  background-color: var(--pm-color);
+  -webkit-mask: var(--pm-icon) center / contain no-repeat;
+  mask: var(--pm-icon) center / contain no-repeat;
+}
+.vp-code-group .tabs input:focus-visible + label {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: -3px;
+}

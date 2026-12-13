@@ -24,28 +24,13 @@
 
 ## 安装
 
-在消费方 Vite + React + TypeScript 项目中安装：
+在已有的 Vite + React Router Data Mode 项目中安装测试版：
 
 ```sh
-# pnpm
-pnpm add -D vite-plugin-routecraft@beta
-pnpm add react@">=19.2.7" react-dom@">=19.2.7" react-router@"^8.0.0"
-pnpm add -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react-dom
-```
-
-```sh
-# npm
 npm install -D vite-plugin-routecraft@beta
-npm install react@">=19.2.7" react-dom@">=19.2.7" react-router@"^8.0.0"
-npm install -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react-dom
 ```
 
-```sh
-# yarn
-yarn add -D vite-plugin-routecraft@beta
-yarn add react@">=19.2.7" react-dom@">=19.2.7" react-router@"^8.0.0"
-yarn add -D vite@">=6" @vitejs/plugin-react typescript @types/react @types/react-dom
-```
+使用 pnpm、Yarn 或 Bun？到[快速开始 → 安装依赖](https://alon-wu.github.io/routecraft/guide/getting-started#_2-安装依赖)切换包管理器并复制完整命令。
 
 若要复现此版本，将 `@beta` 换成 `@0.1.0-beta.1`。本地未发布改动可用 `npm run test:consumer` 从实际压缩包验收。
 
@@ -138,7 +123,13 @@ lazy loader/action 仅生成 `lazy.loader` / `lazy.action`，顶层不自动写 
 - [目录约定](docs/site/guide/directory-conventions.md) · [配置 API](docs/site/api/plugin-options.md)
 - [设计文档](docs/routecraft-design.md) · [Skill](skill/SKILL.md) · [更新记录](CHANGELOG.md)
 
-Claude Code 可将 `skill/SKILL.md` 复制到消费方 `.claude/skills/routecraft/SKILL.md`，或在消费方 `CLAUDE.md` 写 `@node_modules/vite-plugin-routecraft/skill/SKILL.md`。其他代理请按工具的技能加载方式引用同一文件。
+在**消费方项目根目录**用 `npx` 安装 RouteCraft 的 AI Skill，按提示选择 Codex、Claude Code 等代理（只安装技能，不安装 Vite 插件）：
+
+```sh
+npx skills add alon-wu/routecraft --skill routecraft
+```
+
+也可继续手动复制：将 `node_modules/vite-plugin-routecraft/skill/SKILL.md` 复制到 `.claude/skills/routecraft/SKILL.md`，或在 `CLAUDE.md` 引用 `@node_modules/vite-plugin-routecraft/skill/SKILL.md`。[安装指南](docs/site/skill.md)还提供固定版本的命令。
 
 指南使用 VitePress：在仓库根执行 `pnpm docs:dev` 启动开发站点，执行 `pnpm docs:build` 构建。站点默认 `base: '/'`，发布到子路径时通过 `DOCS_BASE` 设置；GitHub Pages 工作流会从部署配置读取该路径。
 
